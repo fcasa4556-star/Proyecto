@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLANA AGENT E IA APLICADA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1226;color:#edf2ff;font:16px/1.65 Arial,sans-serif}
+header{text-align:center;padding:52px 18px;background:linear-gradient(135deg,#25205a,#101b35)}
+h1{color:#c8baff;font-size:clamp(2rem,7vw,3.4rem);line-height:1.15}
+header p{margin:8px}nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#080e1d;position:sticky;top:0}
+nav a{white-space:nowrap;color:#c9c0ff;text-decoration:none;border:1px solid #465071;border-radius:20px;padding:6px 11px;font-size:14px}
+main{width:min(1000px,92%);margin:25px auto}section{background:#17213b;border:1px solid #344363;border-radius:15px;padding:22px;margin:18px 0}
+h2{color:#b9a6ff;margin-top:0}h3{color:#72e5f3}li{margin:7px 0}a{color:#8eeaff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tile{background:#222e50;padding:15px;border-radius:10px}
+pre{background:#080d19;color:#dce8ff;padding:15px;border-radius:10px;overflow:auto;font-size:13px;white-space:pre}
+details{background:#10182b;border:1px solid #344363;border-radius:10px;margin:12px 0}summary{padding:13px;cursor:pointer;color:#d7ceff;font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #465071;padding:9px;text-align:left}th{background:#29264e}
+.note{padding:13px;border-left:4px solid #67e8f9;background:#102b3a;border-radius:6px}
+footer{text-align:center;padding:25px;color:#b8c4df}
+</style>
+</head>
+<body>
+<header>
+<p>INVESTIGACIÓN · EXPOSICIÓN · DESARROLLO</p>
+<h1>SOLANA AGENT E IA APLICADA</h1>
+<p>Proyecto académico de blockchain, agentes inteligentes e inteligencia artificial</p>
+<p><strong>Alumna: Hernández Chávez America Yamilet</strong></p>
+<p>Nivel intermedio</p>
+</header>
+<nav>
+<a href="#presentacion">Presentación</a><a href="#objetivos">Objetivos</a><a href="#investigacion">Investigación</a><a href="#arquitectura">Arquitectura</a><a href="#funciones">Funciones</a><a href="#tecnologias">Tecnologías</a><a href="#codigo">Código</a><a href="#instalacion">Instalación</a><a href="#seguridad">Seguridad</a><a href="#exposicion">Exposición</a><a href="#referencias">Referencias</a>
+</nav>
+<main>
+<section id="presentacion">
+<h2>1. Presentación del proyecto</h2>
+<p><b>Solana Agent e IA Aplicada</b> es una propuesta de aplicación web educativa que combina la tecnología blockchain de Solana con un agente inteligente programado en Python. El sistema recibe preguntas, identifica qué información se necesita y consulta datos públicos de la red Solana.</p>
+<p>La página web funciona como interfaz entre el usuario y el agente. El proyecto demuestra cómo la programación, los servicios RPC y la inteligencia artificial pueden trabajar juntos para facilitar la consulta y comprensión de información de una blockchain.</p>
+<div class="note"><b>Idea principal:</b> el usuario escribe una pregunta; el agente la interpreta; cuando corresponde, consulta Solana; finalmente presenta una respuesta comprensible.</div>
+</section>
+<section id="objetivos">
+<h2>2. Objetivos</h2>
+<h3>Objetivo general</h3><p>Diseñar una aplicación web que integre un agente inteligente con Solana para consultar información pública y explicar conceptos de blockchain.</p>
+<h3>Objetivos específicos</h3>
+<ul><li>Investigar el funcionamiento de Solana y blockchain.</li><li>Comprender qué es un agente inteligente y cómo utiliza herramientas.</li><li>Programar la lógica del agente con Python.</li><li>Conectar la aplicación con Solana RPC para consultas de solo lectura.</li><li>Crear una interfaz web con HTML, CSS y JavaScript.</li><li>Documentar funcionamiento, pruebas y seguridad.</li></ul>
+</section>
+<section id="investigacion">
+<h2>3. Investigación: fundamentos teóricos</h2>
+<h3>¿Qué es blockchain?</h3><p>Blockchain es una tecnología de registro distribuido. La información se organiza en estructuras enlazadas criptográficamente y se mantiene mediante una red de participantes, lo que permite verificar registros sin depender de una sola computadora central.</p>
+<h3>¿Qué es Solana?</h3><p>Solana es una red blockchain pública diseñada para procesar transacciones y ejecutar programas. Utiliza validadores y mantiene información organizada en cuentas. Los usuarios interactúan con la red mediante transacciones e instrucciones.</p>
+<h3>Elementos principales de Solana</h3>
+<ul><li><b>Validadores:</b> participantes que ayudan a procesar transacciones y mantener la red.</li><li><b>Cuentas:</b> contienen datos relacionados con programas o activos.</li><li><b>Programas:</b> código ejecutable desplegado en la blockchain.</li><li><b>Instrucciones:</b> operaciones que solicitan ejecutar un programa.</li><li><b>Transacciones:</b> agrupan instrucciones y se envían a la red.</li><li><b>Lamports:</b> unidad fraccionaria de SOL; 1 SOL equivale a 1,000,000,000 lamports.</li><li><b>Slot:</b> unidad utilizada en el funcionamiento y producción de bloques de la red.</li></ul>
+<h3>¿Qué es un agente inteligente?</h3><p>Es un sistema de software que recibe información, interpreta una solicitud, selecciona una acción y utiliza herramientas para producir un resultado. Puede funcionar mediante reglas, aprendizaje automático o modelos de lenguaje.</p>
+<h3>Aplicación de inteligencia artificial</h3><p>La IA puede interpretar preguntas en lenguaje natural, identificar la intención del usuario, seleccionar herramientas y explicar resultados técnicos. En esta primera versión, el agente funciona mediante reglas y palabras clave; por tanto, es un agente basado en reglas, no un modelo generativo. En una etapa posterior puede integrarse un modelo generativo.</p>
+<h3>¿Qué es Solana RPC?</h3><p>RPC significa <i>Remote Procedure Call</i> o llamada a procedimiento remoto. Permite que una aplicación solicite información a un nodo de Solana. Las solicitudes HTTP utilizan mensajes JSON-RPC.</p>
+<table><tr><th>Método</th><th>Función</th><th>Uso</th></tr><tr><td>getHealth</td><td>Consulta la salud del nodo.</td><td>Comprobar conectividad.</td></tr><tr><td>getSlot</td><td>Devuelve el slot alcanzado.</td><td>Mostrar información de la red.</td></tr><tr><td>getBalance</td><td>Consulta el saldo de una cuenta pública.</td><td>Mostrar el saldo en SOL.</td></tr></table>
+<p class="note">Se propone utilizar Solana Devnet, una red de pruebas. Endpoint RPC: <code>https://api.devnet.solana.com</code>.</p>
+</section>
+<section id="arquitectura">
+<h2>4. Arquitectura y funcionamiento</h2>
+<div class="grid"><div class="tile"><b>1. Usuario</b><br>Escribe una pregunta.</div><div class="tile"><b>2. Interfaz web</b><br>Envía la pregunta al servidor.</div><div class="tile"><b>3. Agente Python</b><br>Identifica la intención y selecciona una función.</div><div class="tile"><b>4. Solana RPC</b><br>Envía una consulta de lectura.</div><div class="tile"><b>5. Respuesta</b><br>El resultado se muestra en la página.</div></div>
+<h3>Diagrama lógico</h3>
+<pre>USUARIO
+   |
+PAGINA WEB (HTML, CSS, JavaScript)
+   |
+SERVIDOR FLASK (Python)
+   |
+AGENTE INTELIGENTE
+   |-----------------> Respuestas educativas
+   |
+SERVICIO SOLANA RPC
+   |
+NODO SOLANA DEVNET
+   |
+RESULTADO --> AGENTE --> PAGINA WEB --> USUARIO</pre>
+<h3>Estructura de carpetas</h3>
+<pre>SOLANA_AI_AGENT/
+├── app.py
+├── agent.py
+├── solana_service.py
+├── requirements.txt
+├── README.md
+├── templates/
+│   └── index.html
+└── static/
+    ├── style.css
+    └── script.js</pre>
+</section>
+<section id="funciones">
+<h2>5. Funciones del sistema</h2>
+<ul><li>Mostrar una bienvenida del proyecto.</li><li>Recibir preguntas en un cuadro de chat.</li><li>Explicar conceptos de Solana, blockchain y agentes inteligentes.</li><li>Consultar el estado de salud del nodo.</li><li>Consultar el slot actual.</li><li>Consultar el saldo de una dirección pública válida.</li><li>Mostrar errores de conexión o consultas no reconocidas.</li></ul>
+<h3>Preguntas de ejemplo</h3><ul><li>¿Qué es Solana?</li><li>¿Qué es blockchain?</li><li>¿Cuál es el estado de la red?</li><li>¿Cuál es el slot actual?</li><li>¿Qué es un agente inteligente?</li><li>¿Qué significa RPC?</li></ul>
+</section>
+<section id="tecnologias">
+<h2>6. Tecnologías utilizadas</h2>
+<div class="grid"><div class="tile"><b>Python</b><br>Lógica del agente y servidor.</div><div class="tile"><b>Flask</b><br>Creación de rutas web.</div><div class="tile"><b>Requests</b><br>Solicitudes HTTP al nodo RPC.</div><div class="tile"><b>HTML</b><br>Estructura de la interfaz.</div><div class="tile"><b>CSS</b><br>Diseño visual adaptable.</div><div class="tile"><b>JavaScript</b><br>Comunicación dinámica con Flask.</div><div class="tile"><b>Solana Devnet</b><br>Red de pruebas.</div><div class="tile"><b>JSON-RPC</b><br>Formato de comunicación.</div></div>
+</section>
+<section id="codigo">
+<h2>7. Código fuente del proyecto</h2>
+<p>Los siguientes bloques son una base didáctica. Cada bloque debe guardarse en un archivo con el nombre indicado.</p>
+<details open><summary>requirements.txt</summary><pre>Flask
+requests</pre></details>
+<details><summary>solana_service.py</summary><pre>import requests
+
+SOLANA_RPC = "https://api.devnet.solana.com"
+
+def consultar_solana(metodo, parametros=None):
+    if parametros is None:
+        parametros = []
+    datos = {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": metodo,
+        "params": parametros
+    }
+    try:
+        respuesta = requests.post(
+            SOLANA_RPC, json=datos, timeout=15
+        )
+        respuesta.raise_for_status()
+        resultado = respuesta.json()
+        if "error" in resultado:
+            return {"error": str(resultado["error"])}
+        return resultado.get("result")
+    except requests.RequestException as error:
+        return {
+            "error": "No fue posible conectar con Solana",
+            "detalle": str(error)
+        }
+
+def estado_red():
+    return consultar_solana("getHealth")
+
+def obtener_slot():
+    return consultar_solana(
+        "getSlot", [{"commitment": "finalized"}]
+    )
+
+def obtener_saldo(direccion):
+    resultado = consultar_solana(
+        "getBalance",
+        [direccion, {"commitment": "finalized"}]
+    )
+    if isinstance(resultado, dict) and "error" in resultado:
+        return resultado
+    if not isinstance(resultado, dict) or "value" not in resultado:
+        return {"error": "Respuesta inesperada del nodo"}
+    lamports = resultado["value"]
+    return {
+        "lamports": lamports,
+        "sol": lamports / 1_000_000_000
+    }</pre></details>
+<details><summary>agent.py</summary><pre>from solana_service import estado_red, obtener_slot
+
+class SolanaAgent:
+    def __init__(self):
+        self.nombre = "SOLANA AI AGENT"
+
+    def responder(self, pregunta):
+        texto = pregunta.lower().strip()
+        if not texto:
+            return "Escribe una pregunta para comenzar."
+
+        if "estado" in texto or "salud" in texto:
+            resultado = estado_red()
+            if resultado == "ok":
+                return "La conexion con el nodo Solana esta saludable."
+            return f"Resultado del estado: {resultado}"
+
+        if "slot" in texto or "bloque actual" in texto:
+            resultado = obtener_slot()
+            if isinstance(resultado, dict) and "error" in resultado:
+                return resultado["error"]
+            return f"El slot consultado es: {resultado}"
+
+        if "solana" in texto:
+            return ("Solana es una red blockchain publica "
+                    "que permite ejecutar programas y registrar "
+                    "transacciones verificables.")
+        if "blockchain" in texto:
+            return ("Blockchain es una tecnologia de registro "
+                    "distribuido con datos enlazados criptograficamente.")
+        if "agente" in texto:
+            return ("Un agente inteligente interpreta solicitudes "
+                    "y utiliza herramientas para producir resultados.")
+        if "rpc" in texto:
+            return ("RPC permite que una aplicacion solicite "
+                    "informacion a un servicio remoto.")
+        return ("No reconozco esa consulta. Pregunta por Solana, "
+                "blockchain, RPC, estado de red o slot.")
+
+agente = SolanaAgent()</pre></details>
+<details><summary>app.py</summary><pre>from flask import Flask, render_template, request, jsonify
+from agent import agente
+from solana_service import estado_red, obtener_slot
+
+app = Flask(__name__)
+
+@app.route("/")
+def inicio():
+    return render_template("index.html")
+
+@app.route("/api/chat", methods=["POST"])
+def chat():
+    datos = request.get_json(silent=True) or {}
+    pregunta = datos.get("pregunta", "")
+    return jsonify({"respuesta": agente.responder(pregunta)})
+
+@app.route("/api/estado")
+def api_estado():
+    return jsonify({"resultado": estado_red()})
+
+@app.route("/api/slot")
+def api_slot():
+    return jsonify({"resultado": obtener_slot()})
+
+if __name__ == "__main__":
+    app.run(debug=True)</pre></details>
+<details><summary>templates/index.html</summary><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Solana Agent&lt;/title&gt;
+  &lt;link rel="stylesheet" href="/static/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="contenedor"&gt;
+    &lt;h1&gt;SOLANA AGENT E IA APLICADA&lt;/h1&gt;
+    &lt;p&gt;Hernández Chávez America Yamilet&lt;/p&gt;
+    &lt;input id="pregunta" placeholder="Escribe tu pregunta..."&gt;
+    &lt;button id="enviar"&gt;Enviar&lt;/button&gt;
+    &lt;div id="respuesta"&gt;Respuesta aquí&lt;/div&gt;
+    &lt;button id="estado"&gt;Consultar estado&lt;/button&gt;
+    &lt;button id="slot"&gt;Consultar slot&lt;/button&gt;
+    &lt;div id="datos"&gt;&lt;/div&gt;
+  &lt;/main&gt;
+  &lt;script src="/static/script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details>
+<details><summary>static/style.css</summary><pre>body {
+  margin: 0;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background: #10152f;
+  color: white;
+}
+.contenedor {
+  max-width: 760px;
+  margin: 35px auto;
+  padding: 25px;
+  background: #20294b;
+  border-radius: 15px;
+  text-align: center;
+}
+h1 { color: #b8a5ff; }
+input { padding: 12px; width: min(85%, 430px); }
+button {
+  margin: 7px; padding: 11px 16px;
+  border: 0; border-radius: 7px;
+  background: #8066d9; color: white;
+}
+#respuesta, #datos { margin-top: 18px; overflow-wrap: anywhere; }</pre></details>
+<details><summary>static/script.js</summary><pre>const pregunta = document.getElementById("pregunta");
+const respuesta = document.getElementById("respuesta");
+const datos = document.getElementById("datos");
+
+document.getElementById("enviar").addEventListener("click", async () => {
+  const texto = pregunta.value.trim();
+  if (!texto) {
+    respuesta.textContent = "Escribe una pregunta.";
+    return;
+  }
+  respuesta.textContent = "Consultando...";
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({pregunta: texto})
+    });
+    const info = await res.json();
+    respuesta.textContent = info.respuesta;
+  } catch (error) {
+    respuesta.textContent = "No se pudo conectar con el servidor.";
+  }
+});
+
+document.getElementById("estado").addEventListener("click", async () => {
+  datos.textContent = "Consultando estado...";
+  try {
+    const res = await fetch("/api/estado");
+    const info = await res.json();
+    datos.textContent = "Estado: " + JSON.stringify(info.resultado);
+  } catch (error) {
+    datos.textContent = "Error al consultar el estado.";
+  }
+});
+
+document.getElementById("slot").addEventListener("click", async () => {
+  datos.textContent = "Consultando slot...";
+  try {
+    const res = await fetch("/api/slot");
+    const info = await res.json();
+    datos.textContent = "Slot: " + JSON.stringify(info.resultado);
+  } catch (error) {
+    datos.textContent = "Error al consultar el slot.";
+  }
+});</pre></details>
+<details><summary>README.md</summary><pre># SOLANA AGENT E IA APLICADA
+
+Proyecto academico de blockchain, agentes inteligentes
+y aplicacion web.
+
+## Tecnologias
+Python, Flask, Requests, HTML, CSS, JavaScript y Solana RPC.
+
+## Instalacion
+pip install -r requirements.txt
+
+## Ejecucion
+python app.py
+
+Abrir en el navegador:
+http://127.0.0.1:5000
+
+## Seguridad
+Consultas de lectura. No almacena claves privadas
+ni realiza transferencias.</pre></details>
+<p class="note"><b>Nota:</b> esta es una base de código para desarrollar y probar. La consulta de saldo está implementada en el servicio, pero todavía no está conectada al chat. Antes de entregar, ejecuta las pruebas y valida los resultados en tu computadora.</p>
+</section>
+<section id="instalacion">
+<h2>8. Instalación y ejecución</h2>
+<ol><li>Crear la carpeta <code>SOLANA_AI_AGENT</code>.</li><li>Crear los archivos Python y <code>requirements.txt</code>.</li><li>Crear las carpetas <code>templates</code> y <code>static</code>.</li><li>Guardar <code>index.html</code> dentro de <code>templates</code>.</li><li>Guardar <code>style.css</code> y <code>script.js</code> dentro de <code>static</code>.</li><li>Abrir una terminal en la carpeta e instalar: <code>pip install -r requirements.txt</code>.</li><li>Ejecutar: <code>python app.py</code>.</li><li>Abrir <code>http://127.0.0.1:5000</code> en el navegador de esa computadora.</li></ol>
+<p class="note">Puedes preparar y conservar los códigos desde tu celular. Para ejecutar Flask y probar el proyecto completo será más sencillo utilizar una computadora con Python instalado.</p>
+</section>
+<section id="seguridad">
+<h2>9. Seguridad y limitaciones</h2>
+<ul><li>Esta versión realiza consultas públicas de lectura.</li><li>No solicita ni almacena claves privadas, frases semilla o contraseñas.</li><li>No realiza transferencias ni mueve fondos.</li><li>Las direcciones públicas deben validarse antes de consultar.</li><li>Los errores deben mostrarse sin revelar información privada.</li><li>Devnet es una red de pruebas; sus datos no representan necesariamente la red principal.</li><li>El agente inicial utiliza reglas y no debe presentarse como IA generativa.</li></ul>
+</section>
+<section id="pruebas">
+<h2>10. Plan de pruebas</h2>
+<table><tr><th>Prueba</th><th>Acción</th><th>Resultado esperado</th></tr><tr><td>Inicio</td><td>Abrir la página.</td><td>Se muestra el título y el panel.</td></tr><tr><td>Pregunta</td><td>Escribir “¿Qué es Solana?”.</td><td>El agente responde con una explicación.</td></tr><tr><td>Estado</td><td>Solicitar el estado.</td><td>Resultado de getHealth.</td></tr><tr><td>Slot</td><td>Solicitar el slot.</td><td>Valor devuelto por getSlot.</td></tr><tr><td>Sin internet</td><td>Desconectar la red.</td><td>Mensaje de error controlado.</td></tr><tr><td>Campo vacío</td><td>Enviar sin texto.</td><td>Solicita escribir una pregunta.</td></tr></table>
+</section>
+<section id="exposicion">
+<h2>11. Guion para la exposición</h2>
+<p><b>Inicio:</b> “Buenos días. Mi proyecto se llama Solana Agent e IA Aplicada. Su propósito es combinar blockchain con un agente inteligente desarrollado en Python para consultar y explicar información pública de Solana.”</p>
+<p><b>Desarrollo:</b> “Solana es una red blockchain que utiliza validadores, cuentas y programas. Para consultar sus datos, el proyecto utiliza Solana RPC. El agente recibe una pregunta, reconoce su intención y decide si debe responder con información educativa o consultar un método de la red, como getHealth o getSlot.”</p>
+<p><b>Tecnologías:</b> “Python y Flask forman el servidor; Requests permite comunicarse con el nodo RPC; HTML, CSS y JavaScript forman la interfaz.”</p>
+<p><b>Seguridad:</b> “La versión inicial realiza consultas de lectura en Devnet. No solicita claves privadas ni realiza transferencias.”</p>
+<p><b>Cierre:</b> “Este proyecto demuestra cómo se pueden integrar programación, servicios blockchain y agentes inteligentes para crear una herramienta educativa.”</p>
+</section>
+<section id="conclusion">
+<h2>12. Conclusión</h2>
+<p>Solana Agent e IA Aplicada permite estudiar la relación entre blockchain, programación web y agentes inteligentes. Mediante Python y Solana RPC es posible consultar información pública y presentarla de forma sencilla. La primera versión utiliza reglas para reconocer preguntas y puede ampliarse con un modelo de IA generativa, validaciones adicionales y nuevas consultas. El proyecto destaca la importancia de la seguridad, la documentación y las pruebas.</p>
+<h3>Glosario</h3><ul><li><b>Blockchain:</b> registro digital distribuido.</li><li><b>Agente:</b> programa que interpreta solicitudes y utiliza herramientas.</li><li><b>RPC:</b> mecanismo de comunicación con un servicio remoto.</li><li><b>Devnet:</b> red de pruebas de Solana.</li><li><b>Validator:</b> participante que ayuda a mantener la red.</li><li><b>Slot:</b> unidad del calendario de producción de bloques.</li><li><b>Lamport:</b> unidad fraccionaria de SOL.</li></ul>
+</section>
+<section id="referencias">
+<h2>13. Fuentes de consulta</h2>
+<ul><li><a href="https://solana.com/docs" target="_blank" rel="noopener">Documentación oficial de Solana</a></li><li><a href="https://solana.com/docs/rpc/http" target="_blank" rel="noopener">Solana RPC: métodos HTTP</a></li><li><a href="https://solana.com/docs/rpc/http/gethealth" target="_blank" rel="noopener">Método getHealth</a></li><li><a href="https://solana.com/docs/rpc/http/getslot" target="_blank" rel="noopener">Método getSlot</a></li><li><a href="https://solana.com/docs/rpc/http/getbalance" target="_blank" rel="noopener">Método getBalance</a></li><li><a href="https://flask.palletsprojects.com/" target="_blank" rel="noopener">Documentación de Flask</a></li><li><a href="https://requests.readthedocs.io/" target="_blank" rel="noopener">Documentación de Requests</a></li></ul>
+</section>
+</main>
+<footer><b>SOLANA AGENT E IA APLICADA</b><br>Hernández Chávez America Yamilet · Proyecto académico</footer>
+</body>
+</html>
